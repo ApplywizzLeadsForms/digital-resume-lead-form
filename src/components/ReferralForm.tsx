@@ -36,7 +36,7 @@ const countries = [
   "Zambia", "Zimbabwe"
 ];
 
-export default function InstagramReferralForm({ reelSource = "AI-Course" }: { reelSource: string }) {
+export default function InstagramReferralForm({ reelSource = "Digital-resume-Template" }: { reelSource: string }) {
   const { toast } = useToast();
 
   const [formData, setFormData] = useState({
@@ -50,7 +50,7 @@ export default function InstagramReferralForm({ reelSource = "AI-Course" }: { re
 
   const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-  const caseStudyUrl = "https://ai-certification-links-eb33003.gamma.site/";
+  const caseStudyUrl = "https://www.applywizz.ai/digital_resume.pdf";
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
@@ -105,19 +105,19 @@ export default function InstagramReferralForm({ reelSource = "AI-Course" }: { re
         headers: { "Content-Type": "application/json", "authorization": `Bearer ${supabaseKey}` },
         body: JSON.stringify({
           to: email, // Send email to the client's email address
-          subject: "Today's Career Resource – AI Course",
+          subject: "Your Digital Resume Template",
          htmlBody: `
   <p>Hi ${firstName} ${lastName}!</p>
 
-  <p>Thanks for commenting on our recent reel.</p>
+  <p>Thank you for reaching out for the Digital Resume.</p>
 
   <p>
-    As promised, here's the AI course to help you master the fundamentals of artificial intelligence and learn how to use AI tools effectively to boost your productivity and advance your career.
+    As promised, here is your Digital Resume template. It showcases how your skills, experience, and achievements can be presented in a modern, interactive format that helps you stand out.
 
   </p>
 
   <br />
-
+  <p>Digital Resume Template:</p>
   <a
     href="${caseStudyUrl}"
     target="_blank"
@@ -133,6 +133,10 @@ export default function InstagramReferralForm({ reelSource = "AI-Course" }: { re
   >
     Click Here
   </a>
+  <br>
+  <p>If you have any questions or need any assistance, feel free to reach out through our website.</p>
+  <br>
+  <br>
   <br>
   <p>Best Regards,</p>
   <p>Team ApplyWizz</p>
